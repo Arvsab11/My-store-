@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReady — Premium HTML Website Templates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:  #0f0f0f;
+      --gray:   #6b7280;
+      --light:  #f9fafb;
+      --border: #e5e7eb;
+      --accent: #7c5cbf; /* CUSTOMIZE: your brand accent color */
+      --accent2: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--black);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav ul a {
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--black); }
+
+    .btn-cta {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-cta:hover { background: #333; color: #fff; }
+
+    /* HERO */
+    .hero {
+      padding: 100px 60px 80px;
+      text-align: center;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 4rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--black);
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+    }
+
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-hero-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-hero-primary:hover { background: #6a4daa; }
+
+    .btn-hero-outline {
+      background: #fff;
+      color: var(--black);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .btn-hero-outline:hover { border-color: #aaa; }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .hero-stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 4px; }
+
+    /* TEMPLATES */
+    #templates { padding: 90px 60px; }
+
+    .templates-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .templates-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .templates-header p { color: var(--gray); font-size: 1rem; }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .template-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: #fff;
+    }
+
+    .template-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+
+    .template-preview {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .template-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--black);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .preview-badge.new { background: var(--accent); }
+
+    .template-info { padding: 24px; }
+
+    .template-niche {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .template-info h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .template-info p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .template-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: var(--light);
+      color: var(--gray);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .template-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .template-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-buy:hover { background: #6a4daa; }
+
+    /* FEATURES */
+    #features {
+      background: var(--light);
+      padding: 90px 60px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-header { text-align: center; margin-bottom: 60px; }
+
+    .features-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .features-header p { color: var(--gray); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+
+    .feature-icon { font-size: 1.8rem; margin-bottom: 14px; }
+
+    .feature-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+    /* FAQ */
+    #faq { padding: 90px 60px; max-width: 720px; margin: 0 auto; }
+
+    #faq h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 48px;
+      letter-spacing: -0.5px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-q {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .faq-a { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: var(--black);
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .cta-banner h2 em { font-style: italic; color: var(--accent2); }
+
+    .cta-banner p { color: #9ca3af; font-size: 1rem; margin-bottom: 36px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    footer p { font-size: 0.82rem; color: var(--gray); }
+
+    footer a { color: var(--accent); font-size: 0.82rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      nav ul { gap: 16px; }
+      .hero { padding: 70px 24px 60px; }
+      .hero h1 { font-size: 2.4rem; }
+      section, #templates, #features, #faq, .cta-banner { padding: 60px 24px; }
+      footer { padding: 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Pixel<span>Ready</span></div> <!-- CUSTOMIZE: your store name -->
+    <ul>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#features">What's Included</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#templates" class="btn-cta">Browse Templates</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      New templates added regularly
+    </div>
+    <h1>Beautiful websites,<br><em>ready to launch</em></h1>
+    <p>Professionally designed HTML templates for small businesses. Buy once, customize forever — no coding skills needed.</p>
+    <div class="hero-btns">
+      <a href="#templates" class="btn-hero-primary">Browse Templates</a>
+      <a href="#features" class="btn-hero-outline">What's Included</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">Premium templates</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">$25</div>
+        <div class="hero-stat-label">Starting price</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">MIT</div>
+        <div class="hero-stat-label">License — use freely</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section id="templates">
+    <div class="templates-header">
+      <div class="section-eyebrow">Templates</div>
+      <h2>Pick your template</h2>
+      <p>Every template is fully coded in HTML, CSS & JavaScript — no frameworks required.</p>
+    </div>
+
+    <div class="templates-grid">
+
+      <!-- TEMPLATE 1: SKINSOUL -->
+      <div class="template-card">
+        <div class="template-preview">
+          <img
+            src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80"
+            alt="Skinsoul — Skincare Template Preview"
+          />
+          <span class="preview-badge">Bestseller</span>
+        </div>
+        <div class="template-info">
+          <div class="template-niche">Beauty · Skincare · E-commerce</div>
+          <h3>Skinsoul</h3>
+          <p>An elegant, minimal skincare brand template with a working cart, product grid, testimonials, and contact section.</p>
+          <div class="template-tags">
+            <span class="tag">Cart Sidebar</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">Testimonials</span>
+            <span class="tag">No Framework</span>
+          </div>
+          <div class="template-footer">
+            <div class="template-price">$29</div> <!-- CUSTOMIZE: your price -->
+            <a href="#" class="btn-buy">Buy Now →</a> <!-- CUSTOMIZE: your Gumroad link -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE 2: ROASTWOOD -->
+      <div class="template-card">
+        <div class="template-preview">
+          <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
+            alt="Roastwood — Cafe Template Preview"
+          />
+          <span class="preview-badge new">New</span>
+        </div>
+        <div class="template-info">
+          <div class="template-niche">Food & Drink · Cafe · Restaurant</div>
+          <h3>Roastwood Café</h3>
+          <p>A warm, cozy café website template with a full menu section, our story layout, testimonials, and hours & location.</p>
+          <div class="template-tags">
+            <span class="tag">Menu Section</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">Story Layout</span>
+            <span class="tag">No Framework</span>
+          </div>
+          <div class="template-footer">
+            <div class="template-price">$29</div> <!-- CUSTOMIZE: your price -->
+            <a href="#" class="btn-buy">Buy Now →</a> <!-- CUSTOMIZE: your Gumroad link -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="features-header">
+      <h2>Everything you need, nothing you don't</h2>
+      <p>Every template ships with the same quality standards.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h4>Mobile Responsive</h4>
+        <p>Looks great on phones, tablets, and desktops without any extra work.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>Instant Load</h4>
+        <p>Pure HTML, CSS, and JavaScript — no frameworks or build tools needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h4>Easy to Customize</h4>
+        <p>Clear CUSTOMIZE comments throughout every file so you know exactly what to change.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h4>Ready to Deploy</h4>
+        <p>Upload to any host — Netlify, Vercel, GitHub Pages, or your own server.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <h4>MIT License</h4>
+        <p>Use it for personal or commercial projects. One purchase, unlimited uses.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h4>Email Support</h4>
+        <p>Stuck on something? Email me and I'll help you get it working.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Do I need to know how to code?</div>
+      <div class="faq-a">Basic text editing is enough. Every template has comments that tell you exactly what to change — like the brand name, colors, and prices. If you can open a file in a text editor, you can customize it.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What do I get when I buy?</div>
+      <div class="faq-a">You get a ZIP file with the complete HTML file, a README with customization instructions, and all assets included. Everything you need to launch.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I use it for a client's website?</div>
+      <div class="faq-a">Yes. Each template comes with an MIT license so you can use it for commercial projects — including building websites for clients.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I take payments on the cart?</div>
+      <div class="faq-a">The cart UI is included. To connect real payments, you can add a Stripe, PayPal, or Shopify Buy Button link to the checkout button — instructions are included in the README.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What if I need help customizing?</div>
+      <div class="faq-a">Email support is included with every purchase. I'm happy to answer questions to help you get your site live.</div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to launch your<br><em>dream website?</em></h2>
+    <p>Pick a template and be online by tonight.</p>
+    <a href="#templates" class="btn-hero-primary">Browse Templates →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Pixel<span>Ready</span></div> <!-- CUSTOMIZE: your store name -->
+    <p>&copy; 2026 PixelReady. All rights reserved.</p>
+    <a href="mailto:hello@pixelready.com">hello@pixelready.com</a> <!-- CUSTOMIZE: your email -->
+  </footer>
+
+</body>
+</html>
