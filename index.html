@@ -8,12 +8,14 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     :root {
-      --black:  #0f0f0f;
-      --gray:   #6b7280;
-      --light:  #f9fafb;
-      --border: #e5e7eb;
-      --accent: #7c5cbf; /* CUSTOMIZE: your brand accent color */
+      --black:   #0f0f0f;
+      --gray:    #6b7280;
+      --light:   #f9fafb;
+      --border:  #e5e7eb;
+      --accent:  #7c5cbf;
       --accent2: #f59e0b;
     }
 
@@ -26,7 +28,18 @@
 
     a { text-decoration: none; color: inherit; }
 
-    /* NAV */
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAV ── */
     nav {
       display: flex;
       justify-content: space-between;
@@ -36,7 +49,7 @@
       position: sticky;
       top: 0;
       background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       z-index: 100;
     }
 
@@ -50,25 +63,25 @@
 
     .nav-logo span { color: var(--accent); }
 
-    nav ul {
+    .nav-links {
       list-style: none;
       display: flex;
       gap: 32px;
       align-items: center;
     }
 
-    nav ul a {
+    .nav-links a {
       font-size: 0.9rem;
       color: var(--gray);
       font-weight: 500;
       transition: color 0.2s;
     }
 
-    nav ul a:hover { color: var(--black); }
+    .nav-links a:hover { color: var(--black); }
 
     .btn-cta {
       background: var(--black);
-      color: #fff;
+      color: #fff !important;
       padding: 10px 22px;
       border-radius: 8px;
       font-size: 0.85rem;
@@ -76,14 +89,81 @@
       transition: background 0.2s;
     }
 
-    .btn-cta:hover { background: #333; color: #fff; }
+    .btn-cta:hover { background: #333 !important; }
 
-    /* HERO */
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .mobile-menu.open {
+      max-height: 300px;
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-menu a {
+      font-size: 0.95rem;
+      color: var(--gray);
+      font-weight: 500;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--black); }
+
+    /* ── HERO ── */
     .hero {
       padding: 100px 60px 80px;
       text-align: center;
       background: var(--light);
       border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(124,92,191,0.08) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .hero-badge {
@@ -100,7 +180,12 @@
       margin-bottom: 28px;
     }
 
-    .hero-badge .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; }
+    .hero-badge .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
 
     .hero h1 {
       font-family: 'Fraunces', serif;
@@ -113,17 +198,95 @@
       margin: 0 auto 20px;
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
 
     .hero p {
       font-size: 1.1rem;
       color: var(--gray);
       max-width: 500px;
       margin: 0 auto 40px;
-      font-weight: 400;
+    }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 6px 6px 18px;
+      max-width: 480px;
+      margin: 0 auto 36px;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,92,191,0.12);
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--black);
+      background: transparent;
+    }
+
+    .search-bar input::placeholder { color: #adb5bd; }
+
+    .btn-search {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-search:hover { background: #6a4daa; }
+
+    .search-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .search-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .search-tag:hover, .search-tag.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* no results */
+    .no-results {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.95rem;
+      padding: 40px 0;
+      display: none;
     }
 
     .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -135,10 +298,10 @@
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-hero-primary:hover { background: #6a4daa; }
+    .btn-hero-primary:hover { background: #6a4daa; transform: translateY(-1px); }
 
     .btn-hero-outline {
       background: #fff;
@@ -148,10 +311,10 @@
       font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid var(--border);
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
-    .btn-hero-outline:hover { border-color: #aaa; }
+    .btn-hero-outline:hover { border-color: #aaa; transform: translateY(-1px); }
 
     .hero-stats {
       display: flex;
@@ -172,8 +335,80 @@
 
     .hero-stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 4px; }
 
-    /* TEMPLATES */
-    #templates { padding: 90px 60px; }
+    /* ── HOW IT WORKS ── */
+    #how {
+      padding: 90px 60px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .how-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .how-header p { color: var(--gray); }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 16px);
+      right: calc(16.66% + 16px);
+      height: 1px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .step h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .step p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+    /* ── PRODUCTS ── */
+    #templates { padding: 90px 60px; background: var(--light); border-top: 1px solid var(--border); }
 
     .templates-header {
       text-align: center;
@@ -210,15 +445,15 @@
 
     .template-card {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
+      transition: box-shadow 0.25s, transform 0.25s;
       background: #fff;
     }
 
     .template-card:hover {
-      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
-      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+      transform: translateY(-6px);
     }
 
     .template-preview {
@@ -233,7 +468,10 @@
       object-fit: cover;
       object-position: top;
       display: block;
+      transition: transform 0.4s ease;
     }
+
+    .template-card:hover .template-preview img { transform: scale(1.04); }
 
     .preview-badge {
       position: absolute;
@@ -311,20 +549,23 @@
     }
 
     .btn-buy {
+      display: inline-block;
       background: var(--accent);
       color: #fff;
       padding: 10px 22px;
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: background 0.2s;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-buy:hover { background: #6a4daa; }
+    .btn-buy:hover { background: #6a4daa; transform: translateY(-1px); }
 
-    /* FEATURES */
+    /* ── FEATURES ── */
     #features {
-      background: var(--light);
+      background: #fff;
       padding: 90px 60px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -352,10 +593,16 @@
     }
 
     .feature-card {
-      background: #fff;
+      background: var(--light);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 28px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+      transform: translateY(-3px);
     }
 
     .feature-icon { font-size: 1.8rem; margin-bottom: 14px; }
@@ -369,7 +616,7 @@
 
     .feature-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
 
-    /* FAQ */
+    /* ── FAQ ── */
     #faq { padding: 90px 60px; max-width: 720px; margin: 0 auto; }
 
     #faq h2 {
@@ -383,23 +630,69 @@
 
     .faq-item {
       border-bottom: 1px solid var(--border);
-      padding: 20px 0;
     }
 
     .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--black);
-      margin-bottom: 10px;
+      cursor: pointer;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
-    .faq-a { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+    .faq-q:hover { color: var(--accent); }
 
-    /* CTA BANNER */
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--gray);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--accent); }
+
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ── CTA BANNER ── */
     .cta-banner {
       background: var(--black);
-      padding: 80px 60px;
+      padding: 90px 60px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(124,92,191,0.2) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .cta-banner h2 {
@@ -409,16 +702,63 @@
       color: #fff;
       letter-spacing: -0.5px;
       margin-bottom: 16px;
+      position: relative;
     }
 
     .cta-banner h2 em { font-style: italic; color: var(--accent2); }
 
-    .cta-banner p { color: #9ca3af; font-size: 1rem; margin-bottom: 36px; }
+    .cta-banner p {
+      color: #9ca3af;
+      font-size: 1rem;
+      margin-bottom: 36px;
+      position: relative;
+    }
 
-    /* FOOTER */
+    /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 60px;
+      padding: 40px 60px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-tagline { font-size: 0.82rem; color: var(--gray); max-width: 220px; line-height: 1.6; }
+
+    .footer-links h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-links a { font-size: 0.85rem; color: var(--gray); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--black); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -426,26 +766,34 @@
       gap: 12px;
     }
 
-    .footer-logo {
-      font-family: 'Fraunces', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--gray); }
+    .footer-bottom a { color: var(--accent); font-size: 0.82rem; }
 
-    .footer-logo span { color: var(--accent); }
-
-    footer p { font-size: 0.82rem; color: var(--gray); }
-
-    footer a { color: var(--accent); font-size: 0.82rem; }
-
-    /* RESPONSIVE */
+    /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav { padding: 16px 24px; }
-      nav ul { gap: 16px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+
       .hero { padding: 70px 24px 60px; }
       .hero h1 { font-size: 2.4rem; }
-      section, #templates, #features, #faq, .cta-banner { padding: 60px 24px; }
-      footer { padding: 24px; flex-direction: column; text-align: center; }
+
+      #how { padding: 60px 24px; }
+      .how-steps { grid-template-columns: 1fr; }
+      .how-steps::before { display: none; }
+
+      #templates, #features, #faq, .cta-banner { padding: 60px 24px; }
+
+      .cta-banner h2 { font-size: 2rem; }
+
+      footer { padding: 40px 24px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.9rem; }
+      .hero-stats { gap: 28px; }
     }
   </style>
 </head>
@@ -453,14 +801,25 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">Pixel<span>Ready</span></div> <!-- CUSTOMIZE: your store name -->
-    <ul>
-      <li><a href="#templates">Templates</a></li>
+    <div class="nav-logo">Pixel<span>Ready</span></div>
+    <ul class="nav-links">
+      <li><a href="#templates">Products</a></li>
       <li><a href="#features">What's Included</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#templates" class="btn-cta">Browse Templates</a></li>
     </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#templates" onclick="closeMobileMenu()">Products</a>
+    <a href="#how" onclick="closeMobileMenu()">How It Works</a>
+    <a href="#features" onclick="closeMobileMenu()">What's Included</a>
+    <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="#templates" onclick="closeMobileMenu()" style="color: var(--accent); font-weight: 600;">Browse Templates →</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
@@ -468,32 +827,56 @@
       <span class="dot"></span>
       New templates added regularly
     </div>
-    <h1>Beautiful websites,<br><em>ready to launch</em></h1>
+    <h1>Ready-made websites<br><em>for your business</em></h1>
     <p>Professionally designed HTML templates for small businesses. Buy once, customize forever — no coding skills needed.</p>
-    <div class="hero-btns">
-      <a href="#templates" class="btn-hero-primary">Browse Templates</a>
-      <a href="#features" class="btn-hero-outline">What's Included</a>
+
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search templates… e.g. café, skincare, restaurant" />
+      <button class="btn-search" onclick="runSearch()">Search</button>
     </div>
-    <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">2</div>
-        <div class="hero-stat-label">Premium templates</div>
+
+    <div class="search-tags">
+      <span class="search-tag" onclick="filterTag('cafe')">☕ Café</span>
+      <span class="search-tag" onclick="filterTag('skincare')">✨ Skincare</span>
+      <span class="search-tag" onclick="filterTag('restaurant')">🍽 Restaurant</span>
+      <span class="search-tag" onclick="filterTag('beauty')">💄 Beauty</span>
+      <span class="search-tag" onclick="filterTag('')">All</span>
+    </div>
+
+    <p style="font-size:0.82rem; color:var(--gray); margin-bottom: 40px;">Starting from <strong style="color:var(--black);">$30</strong> — one-time purchase, yours forever.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="how-header fade-up">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2>Ready in 3 easy steps</h2>
+      <p style="color: var(--gray);">No tech skills required. Seriously.</p>
+    </div>
+    <div class="how-steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Pick a template</h4>
+        <p>Browse our collection and choose the design that fits your brand and industry.</p>
       </div>
-      <div>
-        <div class="hero-stat-num">$25</div>
-        <div class="hero-stat-label">Starting price</div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h4>Customize it</h4>
+        <p>Open the HTML file, swap in your name, colors, and content — it's all clearly labeled.</p>
       </div>
-      <div>
-        <div class="hero-stat-num">MIT</div>
-        <div class="hero-stat-label">License — use freely</div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h4>Go live</h4>
+        <p>Upload to any host — Netlify, Vercel, or GitHub Pages. Your site is online in minutes.</p>
       </div>
     </div>
   </section>
 
-  <!-- TEMPLATES -->
+  <!-- PRODUCTS -->
   <section id="templates">
-    <div class="templates-header">
-      <div class="section-eyebrow">Templates</div>
+    <div class="templates-header fade-up">
+      <div class="section-eyebrow">Products</div>
       <h2>Pick your template</h2>
       <p>Every template is fully coded in HTML, CSS & JavaScript — no frameworks required.</p>
     </div>
@@ -501,7 +884,7 @@
     <div class="templates-grid">
 
       <!-- TEMPLATE 1: SKINSOUL -->
-      <div class="template-card">
+      <div class="template-card fade-up" data-keywords="skincare beauty ecommerce cart serum cleanser moisturizer cosmetics">
         <div class="template-preview">
           <img
             src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80"
@@ -512,22 +895,22 @@
         <div class="template-info">
           <div class="template-niche">Beauty · Skincare · E-commerce</div>
           <h3>Skinsoul</h3>
-          <p>An elegant, minimal skincare brand template with a working cart, product grid, testimonials, and contact section.</p>
+          <p>An elegant, minimal skincare brand template with a product grid, testimonials, and contact section.</p>
           <div class="template-tags">
-            <span class="tag">Cart Sidebar</span>
+            <span class="tag">Product Grid</span>
             <span class="tag">Responsive</span>
             <span class="tag">Testimonials</span>
             <span class="tag">No Framework</span>
           </div>
           <div class="template-footer">
-            <div class="template-price">$29</div> <!-- CUSTOMIZE: your price -->
-            <a href="#" class="btn-buy">Buy Now →</a> <!-- CUSTOMIZE: your Gumroad link -->
+            <div class="template-price">$30</div>
+            <a href="https://pixelreadystudio.gumroad.com/l/bdnuet" target="_blank" rel="noopener" class="btn-buy">Buy Now →</a>
           </div>
         </div>
       </div>
 
       <!-- TEMPLATE 2: ROASTWOOD -->
-      <div class="template-card">
+      <div class="template-card fade-up" data-keywords="cafe coffee restaurant food drink menu bistro bakery roastwood">
         <div class="template-preview">
           <img
             src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
@@ -546,48 +929,49 @@
             <span class="tag">No Framework</span>
           </div>
           <div class="template-footer">
-            <div class="template-price">$29</div> <!-- CUSTOMIZE: your price -->
-            <a href="#" class="btn-buy">Buy Now →</a> <!-- CUSTOMIZE: your Gumroad link -->
+            <div class="template-price">$30</div>
+            <a href="https://pixelreadystudio.gumroad.com/l/frypyp" target="_blank" rel="noopener" class="btn-buy">Buy Now →</a>
           </div>
         </div>
       </div>
 
+      <p class="no-results" id="no-results">No templates found for that search. More coming soon!</p>
     </div>
   </section>
 
   <!-- FEATURES -->
   <section id="features">
-    <div class="features-header">
+    <div class="features-header fade-up">
       <h2>Everything you need, nothing you don't</h2>
       <p>Every template ships with the same quality standards.</p>
     </div>
     <div class="features-grid">
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">📱</div>
         <h4>Mobile Responsive</h4>
         <p>Looks great on phones, tablets, and desktops without any extra work.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">⚡</div>
         <h4>Instant Load</h4>
         <p>Pure HTML, CSS, and JavaScript — no frameworks or build tools needed.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">🎨</div>
         <h4>Easy to Customize</h4>
         <p>Clear CUSTOMIZE comments throughout every file so you know exactly what to change.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">📦</div>
         <h4>Ready to Deploy</h4>
         <p>Upload to any host — Netlify, Vercel, GitHub Pages, or your own server.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">🔑</div>
         <h4>MIT License</h4>
         <p>Use it for personal or commercial projects. One purchase, unlimited uses.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fade-up">
         <div class="feature-icon">💬</div>
         <h4>Email Support</h4>
         <p>Stuck on something? Email me and I'll help you get it working.</p>
@@ -597,47 +981,142 @@
 
   <!-- FAQ -->
   <section id="faq">
-    <h2>Frequently Asked Questions</h2>
+    <h2 class="fade-up">Frequently Asked Questions</h2>
 
-    <div class="faq-item">
-      <div class="faq-q">Do I need to know how to code?</div>
+    <div class="faq-item fade-up">
+      <button class="faq-q">Do I need to know how to code? <span class="faq-icon">+</span></button>
       <div class="faq-a">Basic text editing is enough. Every template has comments that tell you exactly what to change — like the brand name, colors, and prices. If you can open a file in a text editor, you can customize it.</div>
     </div>
 
-    <div class="faq-item">
-      <div class="faq-q">What do I get when I buy?</div>
+    <div class="faq-item fade-up">
+      <button class="faq-q">What do I get when I buy? <span class="faq-icon">+</span></button>
       <div class="faq-a">You get a ZIP file with the complete HTML file, a README with customization instructions, and all assets included. Everything you need to launch.</div>
     </div>
 
-    <div class="faq-item">
-      <div class="faq-q">Can I use it for a client's website?</div>
+    <div class="faq-item fade-up">
+      <button class="faq-q">Can I use it for a client's website? <span class="faq-icon">+</span></button>
       <div class="faq-a">Yes. Each template comes with an MIT license so you can use it for commercial projects — including building websites for clients.</div>
     </div>
 
-    <div class="faq-item">
-      <div class="faq-q">How do I take payments on the cart?</div>
-      <div class="faq-a">The cart UI is included. To connect real payments, you can add a Stripe, PayPal, or Shopify Buy Button link to the checkout button — instructions are included in the README.</div>
+    <div class="faq-item fade-up">
+      <button class="faq-q">How does payment work? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Buy Now takes you straight to a secure Gumroad checkout page — card or PayPal accepted. You'll get an instant download link by email after purchase.</div>
     </div>
 
-    <div class="faq-item">
-      <div class="faq-q">What if I need help customizing?</div>
+    <div class="faq-item fade-up">
+      <button class="faq-q">What if I need help customizing? <span class="faq-icon">+</span></button>
       <div class="faq-a">Email support is included with every purchase. I'm happy to answer questions to help you get your site live.</div>
     </div>
   </section>
 
   <!-- CTA BANNER -->
   <div class="cta-banner">
-    <h2>Ready to launch your<br><em>dream website?</em></h2>
-    <p>Pick a template and be online by tonight.</p>
-    <a href="#templates" class="btn-hero-primary">Browse Templates →</a>
+    <h2 class="fade-up">Ready to launch your<br><em>dream website?</em></h2>
+    <p class="fade-up">Pick a template and be online by tonight.</p>
+    <a href="#templates" class="btn-hero-primary fade-up">Browse Templates →</a>
   </div>
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-logo">Pixel<span>Ready</span></div> <!-- CUSTOMIZE: your store name -->
-    <p>&copy; 2026 PixelReady. All rights reserved.</p>
-    <a href="mailto:hello@pixelready.com">hello@pixelready.com</a> <!-- CUSTOMIZE: your email -->
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Pixel<span>Ready</span></div>
+        <p class="footer-tagline">Premium HTML templates for small businesses — ready to launch today.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Store</h5>
+        <ul>
+          <li><a href="#templates">All Templates</a></li>
+          <li><a href="#features">What's Included</a></li>
+          <li><a href="#how">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:Arviafadila02@gmail.com">Email Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PixelReady. All rights reserved.</p>
+<a href="mailto:Arviafadila02@gmail.com">Arviafadila02@gmail.com</a>
+    </div>
   </footer>
+
+  <script>
+    /* ── Hamburger menu ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    /* ── FAQ accordion ── */
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    /* ── Search ── */
+    function runSearch() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      filterCards(query);
+      document.querySelectorAll('.search-tag').forEach(t => t.classList.remove('active'));
+      if (query === '') document.querySelectorAll('.search-tag').forEach(t => { if (t.textContent.includes('All')) t.classList.add('active'); });
+      if (query) document.getElementById('templates').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterTag(keyword) {
+      document.getElementById('search-input').value = keyword;
+      document.querySelectorAll('.search-tag').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      filterCards(keyword);
+      if (keyword) document.getElementById('templates').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterCards(query) {
+      const cards = document.querySelectorAll('.template-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const keywords = card.dataset.keywords || '';
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const niche = card.querySelector('.template-niche').textContent.toLowerCase();
+        const match = !query || keywords.includes(query) || title.includes(query) || niche.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    document.getElementById('search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') runSearch();
+    });
+
+    /* ── Scroll fade-in ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
